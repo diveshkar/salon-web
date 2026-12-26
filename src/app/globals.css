@@ -1,0 +1,489 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-ink: #0b110f;
+  --color-forest: #12261f;
+  --color-cream: #f6f1e7;
+  --color-gold: #cda96b;
+  --color-gold-soft: #ecd7ac;
+  --color-gold-deep: #8a6a34;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-ink font-sans text-cream antialiased;
+    overflow-x: clip;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  /* Keeps the page still behind an open dialog. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-6 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-3 text-sm font-semibold text-gold;
+  }
+
+  .h2 {
+    @apply font-display text-4xl leading-[1.1] tracking-tight sm:text-5xl;
+  }
+
+  .gold-text {
+    @apply text-gold;
+  }
+
+  .btn-gold,
+  .btn-line {
+    @apply inline-flex items-center justify-center rounded-md px-7 py-3 text-sm font-semibold transition-colors duration-200;
+  }
+
+  .btn-gold {
+    @apply bg-gold text-ink;
+  }
+
+  .btn-gold:hover {
+    @apply bg-gold-soft;
+  }
+
+  .btn-line {
+    @apply border border-gold/45 text-gold-soft;
+  }
+
+  .btn-line:hover {
+    @apply border-gold bg-gold text-ink;
+  }
+
+  .nav-link {
+    @apply relative text-sm tracking-wide text-cream/75 transition-colors hover:text-gold;
+  }
+
+  /* Services price list. */
+  .price-tab {
+    @apply rounded-full border border-forest/25 px-4 py-2.5 text-sm font-semibold text-forest transition hover:border-forest;
+  }
+
+  .price-tab[aria-selected='true'] {
+    @apply border-forest bg-forest text-gold-soft;
+  }
+
+  .price-panel {
+    animation: menu-enter 0.35s ease both;
+  }
+
+  .price-shade {
+    background: linear-gradient(0deg, rgb(11 17 15 / 0.94), rgb(11 17 15 / 0.65) 45%, rgb(18 38 31 / 0.1) 80%);
+  }
+
+  /* The dotted line between a service and its price. */
+  .price-leader {
+    flex: 1;
+    min-width: 0.75rem;
+    border-bottom: 2px dotted rgb(138 106 52 / 0.4);
+  }
+
+  .price-call {
+    @apply inline-flex items-center justify-center rounded-md border border-forest/35 px-5 py-3 text-sm font-semibold text-forest transition hover:bg-forest hover:text-gold-soft;
+  }
+
+  .thumb {
+    border: 2px solid transparent;
+    opacity: 0.65;
+    transition: opacity 0.3s, border-color 0.3s;
+  }
+
+  .thumb > img {
+    transition: scale 0.5s;
+  }
+
+  .thumb:hover {
+    opacity: 1;
+  }
+
+  .thumb:hover > img {
+    scale: 1.1;
+  }
+
+  .thumb[aria-pressed='true'] {
+    @apply border-gold;
+    opacity: 1;
+  }
+
+  /* The groom's suite: gold hairline frame and packages. */
+  .suite-frame {
+    border: 1px solid rgb(205 169 107 / 0.35);
+  }
+
+  .suite-count {
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
+  }
+
+  .suite-arrow {
+    @apply grid size-11 place-items-center rounded-full border border-cream/40 bg-ink/60 text-lg text-cream backdrop-blur transition hover:border-gold hover:bg-gold hover:text-ink;
+  }
+
+  .suite-strip {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(205 169 107 / 0.45) transparent;
+  }
+
+  .suite-pack {
+    border: 1px solid rgb(205 169 107 / 0.22);
+    background: rgb(11 17 15 / 0.5);
+    transition: border-color 0.3s;
+  }
+
+  .suite-pack:hover {
+    border-color: rgb(205 169 107 / 0.6);
+  }
+
+  .suite-pack-best {
+    border-color: rgb(205 169 107 / 0.75);
+    background: rgb(205 169 107 / 0.1);
+  }
+
+  /* Gallery tiles and the photo popup they open. */
+  .gallery-view {
+    @apply absolute right-3 top-3 rounded bg-cream px-3 py-1 text-xs font-semibold text-ink opacity-0 transition duration-300;
+  }
+
+  .gallery-tile:hover .gallery-view,
+  .gallery-tile:focus-visible .gallery-view {
+    opacity: 1;
+  }
+
+  .lightbox {
+    @apply m-auto w-[min(60rem,calc(100%-1.5rem))] max-w-none rounded-xl border border-gold/30 p-0 text-cream;
+    max-height: 96dvh;
+    background: #0f1d18;
+  }
+
+  .lightbox[open] {
+    animation: menu-enter 0.4s ease both;
+  }
+
+  .lightbox::backdrop {
+    background: rgb(4 8 7 / 0.88);
+    backdrop-filter: blur(6px);
+  }
+
+  .detail {
+    @apply m-auto w-[min(64rem,calc(100%-1.5rem))] max-w-none overflow-hidden rounded-xl border border-gold/30 p-0 text-cream;
+    max-height: min(46rem, 92dvh);
+    background: #0f1d18;
+  }
+
+  .detail,
+  .detail * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(205 169 107 / 0.45) transparent;
+  }
+
+  .detail[open] {
+    display: flex;
+    flex-direction: column;
+    animation: menu-enter 0.4s ease both;
+  }
+
+  /* A definite height lets the two columns scroll on their own. */
+  @media (width >= 64rem) {
+    .detail[open] {
+      height: min(46rem, 92dvh);
+    }
+
+    .detail[open] > div {
+      height: 100%;
+      grid-template-rows: minmax(0, 1fr);
+    }
+  }
+
+  .detail::backdrop {
+    background: rgb(4 8 7 / 0.82);
+    backdrop-filter: blur(6px);
+  }
+
+  .detail-heading {
+    @apply mt-9 border-b border-gold/20 pb-2 font-display text-2xl text-gold-soft;
+  }
+
+  .hero {
+    background: var(--color-ink);
+  }
+
+  /* Lifts the colour and highlights of the background clips. */
+  .hero-clip {
+    filter: brightness(1.02) contrast(1.1) saturate(1.22);
+  }
+
+  /* For footage with a very white background, so the menu and headline stay readable. */
+  .hero-clip.hero-clip-dim {
+    filter: brightness(0.74) contrast(1.15) saturate(1.2);
+  }
+
+  /* Shades the video only where the text sits, so the rest stays bright. */
+  .hero-shade {
+    background:
+      linear-gradient(to top, var(--color-ink), transparent 22%),
+      linear-gradient(to bottom, rgb(11 17 15 / 0.65), transparent 20%),
+      rgb(11 17 15 / 0.48);
+  }
+
+  @media (width >= 64rem) {
+    .hero-shade {
+      background:
+        linear-gradient(to top, var(--color-ink), transparent 22%),
+        linear-gradient(to bottom, rgb(11 17 15 / 0.65), transparent 20%),
+        linear-gradient(90deg, rgb(11 17 15 / 0.88), rgb(11 17 15 / 0.68) 42%, rgb(11 17 15 / 0.1) 72%, transparent);
+    }
+  }
+
+  .hero-copy {
+    text-shadow: 0 2px 18px rgb(0 0 0 / 0.55);
+  }
+
+  /* Buttons and the offer pill sit on solid fills and need no shadow. */
+  .hero-copy a {
+    text-shadow: none;
+  }
+
+  /* "Unisex Salon" above the headline: spaced capitals after a short gold rule. */
+  .hero-unisex {
+    @apply flex items-center gap-3 text-lg font-semibold uppercase tracking-[0.3em] text-gold-soft sm:text-2xl;
+  }
+
+  .hero-unisex::before {
+    content: '';
+    width: 2.5rem;
+    height: 2px;
+    background: currentColor;
+  }
+
+  /* The gradient shows through if a photo is slow or fails to load. */
+  .photo {
+    @apply overflow-hidden;
+    background: linear-gradient(150deg, #24463a, #12261f 55%, #5c4a2a);
+  }
+
+  .photo > img {
+    @apply h-full w-full object-cover;
+  }
+
+  .offer {
+    background: rgb(18 38 31 / 0.5);
+    transition: border-color 0.3s;
+  }
+
+  .offer:hover {
+    border-color: var(--color-gold);
+  }
+
+  .card {
+    @apply rounded-lg border border-cream/10 bg-forest/50 p-7;
+  }
+
+  .card-title {
+    @apply font-display text-2xl text-gold-soft;
+  }
+
+  .field {
+    @apply flex flex-col gap-2 text-sm;
+  }
+
+  .field > span {
+    @apply text-xs font-semibold uppercase tracking-[0.1em] text-cream/55 sm:tracking-[0.18em];
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    @apply w-full rounded-md border border-cream/15 bg-cream/5 px-4 py-3 text-base text-cream transition-colors placeholder:text-cream/30;
+    color-scheme: dark;
+  }
+
+  .field option,
+  .field optgroup {
+    @apply bg-ink text-cream;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    @apply border-gold;
+  }
+
+  .field [aria-invalid='true'] {
+    @apply border-rose-400;
+  }
+
+  .field em {
+    @apply text-xs not-italic text-rose-300;
+  }
+
+  .reveal {
+    opacity: 0;
+    translate: 0 1rem;
+    transition: opacity 0.6s ease, translate 0.6s ease;
+  }
+
+  .reveal-in {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+}
+
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .detail[open],
+  .lightbox[open],
+  .offer-pop[open],
+  .hero-rise,
+  .hero-cover,
+  .price-panel {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+}
+
+@layer components {
+  /* The offer poster: a bottom sheet on phones, a centred card on larger screens. */
+  .offer-pop {
+    @apply mx-auto mb-0 mt-auto w-full max-w-none overflow-y-auto rounded-t-2xl border border-gold/40 bg-ink p-0 text-cream sm:my-auto sm:w-[28rem] sm:rounded-2xl;
+    max-height: 90dvh;
+  }
+
+  .offer-pop[open] {
+    animation: poster-enter 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .offer-pop::backdrop {
+    background: rgb(4 8 7 / 0.78);
+    backdrop-filter: blur(5px);
+  }
+
+  .zoom {
+    @apply overflow-hidden;
+  }
+
+  .zoom img {
+    transition: scale 0.7s ease;
+  }
+
+  .zoom:hover img,
+  button:hover > .zoom img {
+    scale: 1.07;
+  }
+
+  /* Hero: the cover settles and the words rise into place. Both start visible without CSS animation. */
+  .hero-cover {
+    animation: cover-settle 2.4s ease-out both;
+  }
+
+  .hero-rise {
+    animation: menu-enter 0.8s ease both;
+  }
+
+  /* Layered name card beside the headline: two offset sheets behind a third. */
+  .layer-card {
+    perspective: 900px;
+  }
+
+  .layer-card > div {
+    transform: rotateY(-11deg) rotateX(4deg);
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+  }
+
+  .layer-card:hover > div {
+    transform: rotateY(-3deg) rotateX(1deg);
+  }
+}
+
+@keyframes poster-enter {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+    scale: 0.97;
+  }
+}
+
+@keyframes cover-settle {
+  from {
+    scale: 1.08;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom img,
+  .layer-card > div {
+    transition: none;
+  }
+
+  .zoom:hover img,
+  button:hover > .zoom img {
+    scale: 1;
+  }
+}
+
+@layer components {
+  .admin-card {
+    @apply rounded-xl border border-cream/10 bg-forest/40 p-4 sm:p-6;
+  }
+
+  .admin-title {
+    @apply font-display text-xl text-gold-soft;
+  }
+
+  .admin-btn {
+    @apply inline-flex cursor-pointer items-center justify-center rounded-md border border-cream/20 px-3 py-2 text-sm text-cream transition-colors hover:border-gold disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .admin-btn[aria-pressed='true'] {
+    @apply border-gold bg-gold text-ink;
+  }
+
+  .btn-gold:disabled {
+    @apply cursor-not-allowed opacity-40;
+  }
+}

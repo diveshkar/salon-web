@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+.local-db/
+.env
+.env.local
+.dev.vars
+next-env.d.ts
+*.tsbuildinfo
+*.log
