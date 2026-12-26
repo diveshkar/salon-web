@@ -30,6 +30,7 @@ export function DetailsSection({ content, update }: Props) {
         {field('tiktok', 'TikTok link')}
         {field('currencyCode', 'Currency code')}
         {field('currencySymbol', 'Currency symbol')}
+        {field('demoNotice', 'Demo notice', 'Shown on the site and hides it from search engines. Clear it before launch.')}
         <label className="field">
           <span>Time zone for offer dates</span>
           <select value={s.timezone} onChange={(e) => update((d) => { d.salon.timezone = e.target.value as typeof s.timezone; })}>

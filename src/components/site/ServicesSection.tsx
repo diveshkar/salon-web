@@ -35,6 +35,7 @@ export function ServicesSection({ categories, offers, today, salon }: Props) {
         <p className="eyebrow !text-gold-deep md:justify-center">The menu</p>
         <h2 className="h2 mt-4 lg:text-6xl">Services and prices</h2>
         <p className="mt-4 max-w-xl text-ink/65 md:mx-auto">Choose a category, then open a service to see its photos and book it.</p>
+        {salon.demoNotice && <p className="mt-3 text-sm font-semibold text-gold-deep">{salon.demoNotice}</p>}
       </div>
 
       <div className="mx-auto mt-7 max-w-6xl px-4 sm:px-6">

@@ -75,6 +75,7 @@ export const seedContent: SiteContent = {
     timezone: 'Asia/Colombo',
     hours: [],
     policies: [],
+    demoNotice: '',
   },
   hero: {
     headline: 'Where Matara comes to feel',

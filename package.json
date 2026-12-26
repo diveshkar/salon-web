@@ -15,6 +15,7 @@
     "test": "vitest run",
     "db:local": "node scripts/local-db.mjs",
     "db:migrate": "node scripts/migrate.mjs",
+    "db:seed-demo": "node scripts/seed-demo.mjs",
     "admin:hash": "node scripts/hash-password.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"

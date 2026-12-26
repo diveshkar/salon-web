@@ -175,6 +175,7 @@ export function Landing({ content, today, preview = false }: { content: SiteCont
             </div>
             <div className="card">
               <h3 className="card-title">Opening hours</h3>
+              {salon.demoNotice && <p className="mt-2 text-sm text-gold">{salon.demoNotice}</p>}
               {salon.hours.length > 0 ? (
                 <dl className="mt-4 space-y-3">
                   {salon.hours.map((row) => (

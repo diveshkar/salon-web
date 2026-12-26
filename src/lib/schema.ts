@@ -85,6 +85,8 @@ export const contentSchema = z
       timezone: z.enum(['Asia/Colombo', 'Asia/Kolkata', 'Asia/Dubai', 'Europe/London']),
       hours: z.array(z.object({ id, day: required(40), time: required(60) })).max(10),
       policies: z.array(required(240)).max(20),
+      /** While filled in, the site shows this note and asks search engines not to list it. */
+      demoNotice: text(200).default(''),
     }),
     hero: z.object({
       headline: required(90),

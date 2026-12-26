@@ -42,6 +42,12 @@ npm run dev
 To try the real Cloudflare runtime, copy the same values to `.dev.vars`, then run
 `npm run preview`.
 
+## Demo data
+
+`npm run db:seed-demo` publishes the starting content plus **sample** prices, durations and
+opening hours, with a notice saying so. It refuses to overwrite existing content unless you add
+`-- --force`. Before launch, enter the real values in the admin and clear **Demo notice**.
+
 ## Checks
 
 ```powershell
