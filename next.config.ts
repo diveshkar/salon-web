@@ -20,5 +20,5 @@ const nextConfig: NextConfig = {
 
 export default nextConfig;
 
-// Gives `next dev` a local copy of the R2 bucket declared in wrangler.jsonc.
+// Makes Cloudflare bindings (such as Hyperdrive) available in `next dev`.
 initOpenNextCloudflareForDev();

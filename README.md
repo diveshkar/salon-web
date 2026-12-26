@@ -1,7 +1,8 @@
 # Salon LUSH website
 
 Next.js 16 (App Router, TypeScript), Neon Postgres, Cloudflare Workers through the
-[OpenNext adapter](https://opennext.js.org/cloudflare), and Cloudflare R2 for uploads.
+[OpenNext adapter](https://opennext.js.org/cloudflare). Images uploaded in the admin are stored in
+Postgres, so no R2 bucket is needed.
 The public site is `/`, the owner's panel is `/admin`.
 
 ## Run on your computer
@@ -80,14 +81,10 @@ but deploy from WSL or CI if it misbehaves.
    ```
 
    `.env.local` does not override a value already set in the shell.
-3. Sign in to Cloudflare, enable R2 in the dashboard, and create the bucket:
+3. Sign in to Cloudflare:
 
    ```powershell
    npx wrangler login
-   ```
-
-   ```powershell
-   npx wrangler r2 bucket create salon-lush-media
    ```
 
 4. Make the production password hash (use a new password, not your local one):
@@ -116,7 +113,7 @@ but deploy from WSL or CI if it misbehaves.
 
 6. Add your domain in the Cloudflare dashboard under the Worker's **Settings, Domains & Routes**.
 
-The R2 bucket stays private. Images are served by the site itself at `/media/...`.
+Uploaded images are served by the site at `/media/...`.
 
 ### Hyperdrive (optional)
 
@@ -139,7 +136,8 @@ npx wrangler hyperdrive create salon-db --connection-string="<neon direct connec
 
 ## Things to know
 
-- Removing an image from the content does not delete the file from R2.
+- Removing an image from the content does not delete it from the `media` table. Neon's free
+  storage is limited; if the salon uploads many photos, move them to Cloudflare R2.
 - Every published version is kept in the `content_history` table. There is no restore button.
 - There is one owner account and no password reset page. To change the password, make a new
   hash and set the secret again. Existing sessions end after 12 hours; to end them now, run

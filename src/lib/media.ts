@@ -1,14 +1,13 @@
 import 'server-only';
-import { getCloudflareContext } from '@opennextjs/cloudflare';
+import { withDb } from './db';
 
-interface Bucket {
-  put(key: string, value: ArrayBuffer, options?: { httpMetadata?: { contentType: string } }): Promise<unknown>;
-  get(key: string): Promise<{ body: ReadableStream; httpEtag: string; httpMetadata?: { contentType?: string } } | null>;
+export async function saveMedia(key: string, type: string, data: ArrayBuffer): Promise<void> {
+  await withDb((db) => db.query('INSERT INTO media (key, type, data) VALUES ($1, $2, $3)', [key, type, Buffer.from(data)]));
 }
 
-export async function mediaBucket(): Promise<Bucket> {
-  const { env } = await getCloudflareContext({ async: true });
-  const bucket = (env as { MEDIA?: Bucket }).MEDIA;
-  if (!bucket) throw new Error('The MEDIA R2 bucket is not bound. See wrangler.jsonc.');
-  return bucket;
+export async function readMedia(key: string): Promise<{ type: string; data: Uint8Array<ArrayBuffer> } | null> {
+  return withDb(async (db) => {
+    const { rows } = await db.query('SELECT type, data FROM media WHERE key = $1', [key]);
+    return rows[0] ? { type: rows[0].type, data: new Uint8Array(rows[0].data) } : null;
+  });
 }

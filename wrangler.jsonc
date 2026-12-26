@@ -6,8 +6,6 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "salon-lush" }],
-  // Uploaded images. Create once with: npx wrangler r2 bucket create salon-lush-media
-  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "salon-lush-media" }],
   "observability": { "enabled": true }
   // Optional connection pooling. See README "Hyperdrive".
   // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<your-hyperdrive-id>" }]

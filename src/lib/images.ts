@@ -1,4 +1,4 @@
-export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
 /** Identifies the image from its first bytes; the browser's claimed type is not trusted. */
 export function sniffImage(bytes: Uint8Array): { ext: string; type: string } | null {
