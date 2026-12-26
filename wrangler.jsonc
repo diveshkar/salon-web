@@ -1,11 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "salon-lush",
+  "name": "salon-web",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "salon-lush" }],
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "salon-web" }],
   "observability": { "enabled": true }
   // Optional connection pooling. See README "Hyperdrive".
   // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<your-hyperdrive-id>" }]
